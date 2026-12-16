@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#233653">
+  <meta name="description" content="با آزمون تو کدوم اسطوره‌ای؟ شخصیت اسطوره‌ای خودت رو کشف کن!">
+
+  <title>تو کدوم اسطوره‌ای؟</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="صفحه اصلی">
+      <span class="brand-mark">✦</span>
+      <span>تو کدوم اسطوره‌ای؟</span>
+    </a>
+
+    <a class="header-link" href="#about">درباره آزمون</a>
+  </header>
+
+  <main>
+
+    <!-- صفحه شروع -->
+    <section id="home-screen" class="screen active">
+
+      <div class="hero">
+        <span class="eyebrow">MYTHOLOGY PERSONALITY QUIZ</span>
+
+        <div class="hero-symbol">✧</div>
+
+        <h1>تو کدوم <span>اسطوره‌ای؟</span></h1>
+
+        <p class="hero-description">
+          در دل افسانه‌های کهن، هر شخصیت داستانی منحصربه‌فرد دارد.
+          به ۱۵ سؤال پاسخ بده و ببین به کدام اسطوره نزدیک‌تری.
+        </p>
+
+        <button id="start-button" class="primary-button">
+          شروع آزمون
+          <span>←</span>
+        </button>
+
+        <p class="hero-note">
+          ۱۵ سؤال · ۶ شخصیت اسطوره‌ای · یک کشف جالب
+        </p>
+      </div>
+
+      <div class="intro-grid">
+
+        <article class="intro-card">
+          <span>✦</span>
+          <h3>۱۵ سؤال</h3>
+          <p>به سؤال‌ها با توجه به حس واقعی خودت پاسخ بده.</p>
+        </article>
+
+        <article class="intro-card">
+          <span>✧</span>
+          <h3>۶ اسطوره</h3>
+          <p>با شش شخصیت از دنیای افسانه‌های ایرانی آشنا شو.</p>
+        </article>
+
+        <article class="intro-card">
+          <span>❋</span>
+          <h3>نتیجه اختصاصی</h3>
+          <p>نتیجه و درصد شباهتت به هر شخصیت رو ببین.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- صفحه آزمون -->
+    <section id="quiz-screen" class="screen">
+
+      <div class="quiz-container">
+
+        <div class="quiz-top">
+          <span id="question-counter">سؤال ۱ از ۱۵</span>
+          <span id="progress-percent">۷٪</span>
+        </div>
+
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="میزان پیشرفت آزمون"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="progress-track"
+        >
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div class="question-area">
+
+          <span class="eyebrow">YOUR STORY BEGINS</span>
+
+          <h2 id="question-text" aria-live="polite"></h2>
+
+          <p class="answer-hint">
+            کدام گزینه بیشتر به تو نزدیک است؟
+          </p>
+
+          <div
+            id="answers-container"
+            class="answers-grid"
+            aria-label="گزینه‌های پاسخ"
+          ></div>
+
+        </div>
+
+        <div class="quiz-bottom">
+
+          <button id="back-button" class="text-button" disabled>
+            بازگشت به سؤال قبل
+          </button>
+
+          <span>با آرامش انتخاب کن ✦</span>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- صفحه نتیجه -->
+    <section id="result-screen" class="screen">
+
+      <div class="result-container">
+
+        <span class="eyebrow">YOUR MYTHICAL IDENTITY</span>
+
+        <p class="result-intro">
+          داستان اسطوره‌ای تو به این شخصیت نزدیک‌تره...
+        </p>
+
+        <div class="result-image-wrap">
+          <img
+            id="result-image"
+            src=""
+            alt="تصویر اسطوره نتیجه"
+          >
+        </div>
+
+        <h1 id="result-name"></h1>
+
+        <p id="result-tagline" class="result-tagline"></p>
+
+        <p id="result-description" class="result-description"></p>
+<div class="traits-section">
+          <h3>ویژگی‌های برجسته</h3>
+          <div id="result-traits" class="traits-list"></div>
+        </div>
+
+        <div class="scores-section">
+
+          <h3>درصد شباهت به اسطوره‌ها</h3>
+
+          <p class="scores-note">
+            این درصدها بر اساس پاسخ‌های همین آزمون محاسبه شده‌اند.
+          </p>
+
+          <div id="scores-container"></div>
+
+        </div>
+
+        <p class="result-disclaimer">
+          این آزمون صرفاً برای سرگرمی و آشنایی با اسطوره‌های ایرانی طراحی شده
+          و یک سنجش علمی یا روان‌شناختی شخصیت نیست.
+        </p>
+
+        <div class="share-section">
+
+          <h2>حالا نوبت دوستاته!</h2>
+
+          <p>
+            نتیجه‌ات رو به اشتراک بذار و از دوستات دعوت کن آزمون رو انجام بدن.
+          </p>
+
+          <div class="share-buttons">
+
+            <button id="share-result-button" class="primary-button">
+              اشتراک‌گذاری نتیجه
+            </button>
+
+            <button id="copy-link-button" class="secondary-button">
+              کپی لینک آزمون
+            </button>
+
+          </div>
+
+          <p id="share-feedback" class="feedback-message" aria-live="polite"></p>
+
+        </div>
+
+        <button id="restart-button" class="restart-button">
+          دوباره آزمون بده ↻
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- فوتر -->
+  <footer id="about" class="site-footer">
+
+    <div class="footer-inner">
+
+      <div class="footer-about">
+
+        <h2>تو کدوم اسطوره‌ای؟</h2>
+
+        <p>
+          سفری کوتاه به دنیای افسانه‌ها و اسطوره‌های ایرانی.
+        </p>
+
+      </div>
+
+      <div class="footer-contact">
+
+        <h3>Let's collaborate!</h3>
+
+        <a
+          class="email-link"
+          href="mailto:ellanikae@gmail.com"
+        >
+          ellanikae@gmail.com
+        </a>
+
+      </div>
+
+      <div class="footer-credit">
+
+        <p>
+          ساخته شده توسط <strong>نیوا (ellanikae)</strong>
+        </p>
+
+        <p>
+          <span id="current-date"></span>
+        </p>
+
+        <a id="footer-quiz-link" href="#">
+          لینک آزمون
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
